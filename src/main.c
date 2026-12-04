@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "lcd.h"
 #include "display.h"
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
@@ -12,45 +13,28 @@
 //////////////////////////////////////////////////////////////////////////////
 
 
+
 //////////////////////////////////////////////////////////////////////////////
 
 
 int main() {
     // Configures our microcontroller to 
     // communicate over UART through the TX/RX pins
-    stdio_init_all();
 
+    printf("Hi\n");
     sleep_ms(1000);
-
+    printf("Hi\n");
     // Initialize LCD
     lcd_init();
+    LCD_Setup();
 
-    // Test colors
-    lcd_fill_screen(BLACK);
-    sleep_ms(500);
-
-    lcd_fill_screen(RED);
-    sleep_ms(500);
-
-    lcd_fill_screen(GREEN);
-    sleep_ms(500);
-
-    lcd_fill_screen(BLUE);
-    sleep_ms(500);
-
-    // Return to black
-    lcd_fill_screen(BLACK);
-
-    // Draw white border
-    lcd_draw_hline(0, 0, 320, WHITE);
-    lcd_draw_hline(0, 239, 320, WHITE);
-
-    lcd_draw_vline(0, 0, 240, WHITE);
-    lcd_draw_vline(319, 0, 240, WHITE);
-
-    while (true) 
+    for(;;)
     {
-        tight_loop_contents();
+        LCD_Clear(0x0000);
+        sleep_ms(1000);
+        printf("Hi\n");
+        LCD_Clear(0xF800);
+        sleep_ms(1000);
     }
 
     // Leave commented until you actually need it.
