@@ -13,10 +13,10 @@ void nano_wait(int t);
 
 lcd_dev_t lcddev;
 
-spi_inst_t *SPI = spi1; // Use SPI1 for the LCD
+spi_inst_t *SPI = spi0; // Use SPI1 for the LCD
 
-#define CS_NUM  13
-#define DC_NUM 21
+#define CS_NUM  21
+#define DC_NUM 11
 #define RESET_NUM 20
 
 #define CS_BIT  (1<<CS_NUM)
