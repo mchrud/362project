@@ -15,6 +15,7 @@ void nano_wait(int t);
 lcd_dev_t lcddev;
 
 spi_inst_t *SPI = spi0; // Use SPI1 for the LCD
+spi_inst_t *SPI = spi0; // Use SPI1 for the LCD
 
 #define CS_NUM  17
 #define DC_NUM 21
