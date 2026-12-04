@@ -7,7 +7,7 @@
 #include <stdbool.h> 
 
 
-
+//adc.c 
 // Ability to use ADC to sample 4 analog waves to be displayed in real time
 
 uint16_t adc_raw_buf[ADC_BUF_LEN]; //each ADC snap is 12 bit num. this buf stores captures 
@@ -18,7 +18,7 @@ static dma_channel_config dma_cfg;
 void init_adc_dma (float total_sample_rate_hz) {
     adc_init(); // powers on the adc hardware 
 
-    for(uint pin = 26; pin <= 29; pin++){ // config pins as adc input (check that these r correct pin num)
+    for(uint pin = 40; pin < 40 + NUM_CHANNELS; pin++){ // config pins as adc input (check that these r correct pin num)
         adc_gpio_init(pin);
     }
 

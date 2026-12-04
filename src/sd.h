@@ -1,8 +1,10 @@
+//sd.h 
+
+
 #ifndef SD_H
 #define SD_H
 
 #include <stdbool.h>
-
 void init_spi_sdcard(void);
 void disable_sdcard(void);
 void enable_sdcard(void);

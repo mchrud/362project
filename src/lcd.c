@@ -3,6 +3,7 @@
 // lcd.c: Adapted from the lcdwiki.com examples.
 //============================================================================
 
+//lcd.c
 #include "pico/stdlib.h"
 #include "hardware/spi.h"
 #include <stdio.h>
@@ -13,9 +14,9 @@ void nano_wait(int t);
 
 lcd_dev_t lcddev;
 
-spi_inst_t *SPI = spi1; // Use SPI1 for the LCD
+spi_inst_t *SPI = spi0; // Use SPI1 for the LCD
 
-#define CS_NUM  13
+#define CS_NUM  17
 #define DC_NUM 21
 #define RESET_NUM 20
 
@@ -38,7 +39,7 @@ static void tft_select(int val)
         while(spi_is_busy(SPI));
         CS_HIGH;
     } else {
-        while((sio_hw->gpio_in & CS_BIT) == 0) {
+        while(gpio_get(CS_NUM) == 0) {
             ; // If CS is already low, this is an error.  Loop forever.
             // This has happened because something called a drawing subroutine
             // while one was already in process.  For instance, the main()
@@ -107,10 +108,9 @@ void LCD_WR_DATA(uint8_t data)
 // Prepare to write 16-bit data to the LCD
 void LCD_WriteData16_Prepare()
 {
-    // Set to data mode
+    while (spi_is_busy(SPI));
     lcddev.reg_select(0);
     spi_set_format(SPI, 16, SPI_CPOL_0, SPI_CPHA_0, SPI_MSB_FIRST);
-    // SPI->CR2 |= SPI_CR2_DS;
 }
 
 // Write 16-bit data
@@ -124,7 +124,9 @@ void LCD_WriteData16(u16 data)
 // Finish writing 16-bit data
 void LCD_WriteData16_End()
 {
+while (spi_is_busy(SPI));
     spi_set_format(SPI, 8, SPI_CPOL_0, SPI_CPHA_0, SPI_MSB_FIRST);
+
 }
 
 // Select an LCD "register" and write 8-bit data to it.
@@ -285,9 +287,23 @@ void LCD_Init(void (*reset)(int), void (*select)(int), void (*reg_select)(int))
 }
 
 void LCD_Setup() {
-    tft_select(0);
-    tft_reset(0);
-    tft_reg_select(0);
+    gpio_init(CS_NUM);
+    gpio_set_dir(CS_NUM, GPIO_OUT);
+    gpio_put(CS_NUM, 1);
+
+    gpio_init(DC_NUM);
+    gpio_set_dir(DC_NUM, GPIO_OUT);
+    gpio_put(DC_NUM, 0);
+
+    gpio_init(RESET_NUM);
+    gpio_set_dir(RESET_NUM, GPIO_OUT);
+    gpio_put(RESET_NUM, 1);
+
+    spi_init(SPI, 20 * 1000 * 1000);
+    spi_set_format(SPI, 8, SPI_CPOL_0, SPI_CPHA_0, SPI_MSB_FIRST);
+    gpio_set_function(18, GPIO_FUNC_SPI);
+    gpio_set_function(19, GPIO_FUNC_SPI);
+    
     LCD_Init(tft_reset, tft_select, tft_reg_select);
 }
 
@@ -554,6 +570,8 @@ void LCD_DrawFillTriangle(u16 x0,u16 y0, u16 x1,u16 y1, u16 x2,u16 y2, u16 c)
             b = x2;
     }
         _LCD_Fill(a,y0,b,y0,c);
+        lcddev.select(0);
+
     return;
     }
     dx01 = x1 - x0;
@@ -865,7 +883,7 @@ void LCD_DrawString(u16 x,u16 y, u16 fc, u16 bg, const char *p, u8 size, u8 mode
     while((*p<='~')&&(*p>=' '))
     {
         if(x>(lcddev.width-1)||y>(lcddev.height-1))
-        return;
+        break;
         _LCD_DrawChar(x,y,fc,bg,*p,size,mode);
         x+=size/2;
         p++;

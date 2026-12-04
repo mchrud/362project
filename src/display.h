@@ -3,6 +3,7 @@
 
 #include <stdint.h>
 
+//display.h
 // Display dimensions
 #define LCD_WIDTH  320
 #define LCD_HEIGHT 240
@@ -16,6 +17,7 @@
 
 // LCD initialization
 void lcd_init();
+void LCD_DrawWaveforms(void);
 
 // Basic drawing functions
 

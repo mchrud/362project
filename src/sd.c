@@ -98,7 +98,7 @@ bool sd_wait_ready(void)
 #define SD_CS 9 // gpio chip select
 #define SD_SCK 10 // spi1 clock
 #define SD_MOSI 11 //spi1 TX
-
+//sd.c
 
 static FATFS fs_storage;  // from ff.h, notebook for the sd card
 static bool sd_mounted = false;
