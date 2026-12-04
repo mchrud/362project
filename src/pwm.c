@@ -28,6 +28,9 @@ static uint16_t pwm_top; // PWM counter value variable
 extern uint16_t adc_raw_buf[ADC_BUF_LEN];
 //Functions
 
+/*-------------------------------------------------------------------------------------------------------------------*/
+// PWM for Compartor
+
 // Initialize PWM
 void init_pwm(void)
 {
@@ -75,6 +78,9 @@ uint16_t read_pwm_pot(void)
 
     return(sum / count); // Return the average ADC value of the potentiometer voltage
 }
+
+/*-------------------------------------------------------------------------------------------------------------------*/
+// Objective 4: An ability to use PWM to produce 4 independent waveforms
 
 // Initialize one independent PWM waveform
 void init_pwm_waveform(uint gpio_pin, uint32_t freq, uint16_t duty_cycle)
