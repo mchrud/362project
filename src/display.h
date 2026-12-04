@@ -18,19 +18,5 @@
 void lcd_init();
 
 // Basic drawing functions
-void lcd_draw_pixel(uint16_t x, uint16_t y, uint16_t color);
-
-void lcd_fill_screen(uint16_t color);
-
-void lcd_draw_hline(uint16_t x, uint16_t y,
-                    uint16_t width, uint16_t color);
-
-void lcd_draw_vline(uint16_t x, uint16_t y,
-                    uint16_t height, uint16_t color);
-
-// Rectangle drawing
-void lcd_fill_rect(uint16_t x, uint16_t y,
-                   uint16_t width, uint16_t height,
-                   uint16_t color);
 
 #endif
