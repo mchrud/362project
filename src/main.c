@@ -10,6 +10,7 @@
 #include <math.h>
 #include "pwm.h"
 #include "sd.h"
+#include "adc.h"
 
 
 
@@ -25,11 +26,19 @@ int main() {
     stdio_init_all();
     display();
     init_pwm();
-
+    init_adc_dma(60000); // 6 channel
     bool saved = 0;
 
     while(1)
     {
+        adc_cap_start(); // Collecting
+
+        // Waiting until DMA finish collecting ADC 
+        while(!adc_cap_fin())
+        {
+
+        }
+
         // Update comparator PWM based on potentiometer
         update_pwm_duty_cycle(read_pwm_pot());
 
